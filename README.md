@@ -2,7 +2,7 @@
 
 > **Anything Can Drive the Beat** —— A pure front-end, browser-audio-driven 3-string guitar rhythm game inspired by Konami *GuitarFreaks*.
 
-[English](https://github.com/fREE2HK/Guitar-Anything-Rhythm#features) | [繁體中文](https://github.com/fREE2HK/Guitar-Anything-Rhythm#繁體中文)
+[English](https://github.com/fREE2HK/Guitar-Anything-Rhythm#features) | [繁體中文](https://github.com/fREE2HK/Guitar-Anything-Rhythm#繁體中文說明)
 
 * **Play Online (Guitar Anything Rhythm)**: [https://free2hk.github.io/Guitar-Anything-Rhythm/](https://free2hk.github.io/Guitar-Anything-Rhythm/)
 * **GitHub Repository**: <https://github.com/fREE2HK/Guitar-Anything-Rhythm>
