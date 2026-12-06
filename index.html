@@ -42,6 +42,14 @@
       transform: translateY(2px) scale(0.97);
       filter: brightness(1.35);
     }
+    @keyframes btnHitShock {
+      0%   { transform: scale(1.07); filter: brightness(1.95); box-shadow: 0 0 28px rgba(34, 211, 238, 0.95), inset 0 0 16px rgba(255, 255, 255, 0.75); }
+      55%  { transform: scale(1.02); filter: brightness(1.45); box-shadow: 0 0 18px rgba(251, 191, 36, 0.7); }
+      100% { transform: scale(1);    filter: brightness(1);    box-shadow: none; }
+    }
+    .hit-impact {
+      animation: btnHitShock 210ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
     input[type="range"] {
       accent-color: #38bdf8;
     }
@@ -319,11 +327,23 @@
               <span id="volumeVal" class="font-mono-num text-[11px] text-cyan-300 w-8 text-right">40%</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button id="btnToggleMute" type="button" title="切換結他與歡呼音效（不受主音量控制）" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 border border-amber-500/35 transition">
+              <button id="btnToggleMute" type="button" title="切換樂器音效（不受主音量控制）" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 border border-amber-500/35 transition">
                 音效：開
               </button>
               <input id="sfxVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.75" class="w-16 sm:w-20 h-1.5 bg-slate-800 rounded-lg cursor-pointer" />
               <span id="sfxVolumeVal" class="font-mono-num text-[11px] text-amber-300 w-8 text-right">75%</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/60 rounded-xl px-2.5 py-2 border border-fuchsia-500/25">
+            <div class="flex items-center gap-2">
+              <button id="btnToggleCheer" type="button" title="獨立切換歡呼 (SPACE) 音效（不受主音量與樂器音效影響）" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-fuchsia-300 border border-fuchsia-500/40 transition">
+                歡呼音效：開
+              </button>
+              <span class="text-[11px] text-slate-400">獨立歡呼音量 (SPACE)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="cheerVolumeSlider" type="range" min="0" max="1" step="0.05" value="0.85" class="w-24 sm:w-28 h-1.5 bg-slate-800 rounded-lg cursor-pointer" />
+              <span id="cheerVolumeVal" class="font-mono-num text-[11px] text-fuchsia-300 w-8 text-right">85%</span>
             </div>
           </div>
         </div>
@@ -352,9 +372,6 @@
             </span>
           </div>
           <div class="flex items-center gap-2.5">
-            <span id="specialBeatBadge" class="font-mono-num text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/35">
-              歡呼 (SPACE): 本分鐘 0/2
-            </span>
             <span id="trackTimeDisplay" class="font-mono-num font-bold text-cyan-300">00:00 / 01:36</span>
           </div>
         </div>
@@ -389,7 +406,7 @@
       <div class="glass-panel rounded-2xl p-2.5 sm:p-3 w-full max-w-xl shadow-2xl relative overflow-hidden">
         <!-- Top Controls: ENTER Strum Bar (1/3 height of fret buttons) + Aligned 3-String Fret Hold (S, D, F) -->
         <div class="space-y-1.5 mb-2">
-          <button id="btnStrum" type="button" class="action-btn w-full h-[22px] rounded-lg border border-amber-400/60 bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-extrabold text-[11px] flex items-center justify-center gap-2 shadow-sm shadow-amber-500/10">
+          <button id="btnStrum" type="button" class="action-btn w-full h-[33px] rounded-lg border border-amber-400/60 bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm shadow-amber-500/10">
             <span class="font-mono-num">ENTER</span>
             <span class="text-[10px] font-medium text-amber-300/90">彈奏 (Strum)</span>
           </button>
@@ -441,7 +458,7 @@
           <span class="mx-1.5 text-slate-600">|</span>
           <span class="font-mono-num text-amber-300">Guitar Anything Rhythm v 0.1</span>
           <span class="mx-1.5 text-slate-600">|</span>
-          <span class="font-mono-num text-slate-300">2026/12/06 TIME: 22:18</span>
+          <span class="font-mono-num text-slate-300">2026/12/07 TIME: 00:56</span>
         </div>
         <div class="text-slate-500">
           此遊戲呈現效果及HTML程式碼均由AI製作，純粹自娛並不能作為商業用途。
@@ -556,9 +573,11 @@
       const volumeVal = document.getElementById('volumeVal');
       const sfxVolumeSlider = document.getElementById('sfxVolumeSlider');
       const sfxVolumeVal = document.getElementById('sfxVolumeVal');
+      const btnToggleCheer = document.getElementById('btnToggleCheer');
+      const cheerVolumeSlider = document.getElementById('cheerVolumeSlider');
+      const cheerVolumeVal = document.getElementById('cheerVolumeVal');
       const trackTimeDisplay = document.getElementById('trackTimeDisplay');
       const autoplayBadge = document.getElementById('autoplayBadge');
-      const specialBeatBadge = document.getElementById('specialBeatBadge');
       const trackProgressBar = document.getElementById('trackProgressBar');
       const bpmDisplay = document.getElementById('bpmDisplay');
 
@@ -579,6 +598,7 @@
       let isPlaying = false;
       let isPaused = false;
       let sfxEnabled = true;
+      let cheerEnabled = true;
 
       let currentDifficulty = 'normal';
       let noteSpeed = 520;
@@ -590,6 +610,10 @@
       let audioCtx = null;
       let masterGain = null;
       let sfxGain = null;
+      let cheerGain = null;
+      let cheerSuppressUntil = 0;
+      let lastAnyNoteSpawnAt = 0;
+      let lastIdleCheerFillAt = 0;
       let playElapsedSec = 0;
       let lastFramePerf = 0;
       let analyser = null;
@@ -624,6 +648,7 @@
 
       let effects = [];
       let particles = [];
+      let lightningBolts = [];
       let popups = [];
       let shakeIntensity = 0;
       let comboPopScale = 1;
@@ -722,6 +747,10 @@
           sfxGain.gain.value = parseFloat(sfxVolumeSlider.value);
           sfxGain.connect(audioCtx.destination);
 
+          cheerGain = audioCtx.createGain();
+          cheerGain.gain.value = parseFloat(cheerVolumeSlider.value);
+          cheerGain.connect(audioCtx.destination);
+
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 1024;
           analyser.smoothingTimeConstant = 0.6;
@@ -799,7 +828,6 @@
           trackTimeDisplay.textContent = `${formatTimeSec(playElapsedSec)} / LIVE`;
           trackProgressBar.style.width = isPlaying ? '100%' : '0%';
         }
-        specialBeatBadge.textContent = `歡呼 (SPACE): 本分鐘 ${currentMinuteSpawnedCount}/2`;
       }
 
       // --- Schedule 2 Random Special Guitar Beats Every 60 Seconds ---
@@ -830,6 +858,10 @@
         specialBeats = [];
         effects = [];
         particles = [];
+        lightningBolts = [];
+        cheerSuppressUntil = 0;
+        lastAnyNoteSpawnAt = audioCtx ? audioCtx.currentTime : 0;
+        lastIdleCheerFillAt = 0;
         popups = [];
         shakeIntensity = 0;
         comboPopScale = 1;
@@ -1169,11 +1201,11 @@
         }
       }
 
-      // --- Synthesized Crowd Cheer SFX (歡呼聲音效: +50% 音量, 2 秒持續) ---
+      // --- Synthesized Crowd Cheer SFX (獨立開關與音量, +50% 音量, 2 秒持續) ---
       function playCrowdCheerSfx() {
-        if (!sfxEnabled || !audioCtx) return;
+        if (!cheerEnabled || !audioCtx) return;
         const now = audioCtx.currentTime;
-        const out = sfxGain || audioCtx.destination;
+        const out = cheerGain || audioCtx.destination;
 
         // 1. Wideband Crowd Roar (2.0s duration, +50% gain)
         const dur = 2.0;
@@ -1326,7 +1358,7 @@
               ? (step % 2 === 0)
               : true;
 
-          if (stepAllowed && (now - lastDemoGlobalSpawnAt >= minGap)) {
+          if (stepAllowed && (now >= cheerSuppressUntil) && (now - lastDemoGlobalSpawnAt >= minGap)) {
             let candidates = [];
             if (spectrumMode === 'vocal') {
               if (track.melodyPattern[step]) {
@@ -1350,6 +1382,7 @@
               picked.forEach(lane => {
                 if (now - lastSpawnAt[lane] >= laneCooldown) {
                   lastSpawnAt[lane] = now;
+                  lastAnyNoteSpawnAt = now;
                   notes.push({ lane, spawnTime: now, targetTime: playAt, hit: false, missed: false });
                 }
               });
@@ -1369,7 +1402,7 @@
 
       // --- Real-Time Spectral Beat / Onset Detector (3 Strings) ---
       function detectOnsets(now) {
-        if (!analyser || !freqData || sourceMode === 'demo') return;
+        if (!analyser || !freqData || sourceMode === 'demo' || now < cheerSuppressUntil) return;
         analyser.getByteFrequencyData(freqData);
 
         const strings = getStrings();
@@ -1409,6 +1442,7 @@
             spawnedThisFrame < maxSimultaneous
           ) {
             lastSpawnAt[lane] = now;
+            lastAnyNoteSpawnAt = now;
             spawnedThisFrame++;
             notes.push({
               lane,
@@ -1490,8 +1524,30 @@
             const comboMult = 1 + Math.min(2.0, Math.floor(stats.combo / 10) * 0.1);
             stats.score += Math.round(pts * chordNotes.length * comboMult);
 
+            // Dramatic button hit-impact on ENTER and matched S/D/F buttons
+            btnStrum.classList.remove('hit-impact');
+            void btnStrum.offsetWidth;
+            btnStrum.classList.add('hit-impact');
+            setTimeout(() => btnStrum.classList.remove('hit-impact'), 220);
+
             requiredLanes.forEach(lane => {
+              const fb = fretBtnEls[lane];
+              if (fb) {
+                fb.classList.remove('hit-impact');
+                void fb.offsetWidth;
+                fb.classList.add('hit-impact');
+                setTimeout(() => fb.classList.remove('hit-impact'), 220);
+              }
               const cx = lane * laneW + laneW / 2;
+              // Top-to-bottom lightning bolt along the string
+              const segs = [];
+              const steps = 11;
+              for (let sIdx = 0; sIdx <= steps; sIdx++) {
+                const sy = hitY + ((canvasH - hitY) * sIdx) / steps;
+                const jitter = (sIdx === 0 || sIdx === steps) ? 0 : (Math.random() - 0.5) * 28;
+                segs.push({ x: cx + jitter, y: sy });
+              }
+              lightningBolts.push({ segs, color: strings[lane].color, alpha: 1.0 });
               effects.push({ x: cx, y: hitY, color, radius: 18, alpha: 1, maxW: 5.5 });
               if (label === 'PERFECT') {
                 effects.push({ x: cx, y: hitY, color: '#ffffff', radius: 8, alpha: 1, maxW: 3.5 });
@@ -1819,18 +1875,50 @@
           const travel = getTravelDuration();
           currentMinuteTargets.forEach(t => {
             if (!t.spawned && playElapsedSec >= t.at) {
+              const targetT = now + travel;
+              // Check which lanes are free of S/D/F notes within +-0.55s
+              const freeLanes = [0, 1, 2].filter(l =>
+                !notes.some(n => !n.hit && !n.missed && n.lane === l && Math.abs(n.targetTime - targetT) < 0.55)
+              );
+              const anyNoteTooClose = notes.some(n => !n.hit && !n.missed && Math.abs(n.targetTime - targetT) < 0.38);
+              if (freeLanes.length === 0 || (anyNoteTooClose && playElapsedSec < t.at + 2.5)) {
+                return; // Wait briefly for a clean gap so Cheer Beat won't overlap S/D/F
+              }
+              const chosenLane = freeLanes.length > 0
+                ? freeLanes[Math.floor(Math.random() * freeLanes.length)]
+                : Math.floor(Math.random() * STRING_COUNT);
               t.spawned = true;
               currentMinuteSpawnedCount++;
+              cheerSuppressUntil = now + 0.36;
               specialBeats.push({
-                lane: Math.floor(Math.random() * STRING_COUNT),
+                lane: chosenLane,
                 spawnTime: now,
-                targetTime: now + travel,
+                targetTime: targetT,
                 hit: false,
                 missed: false,
                 minuteIndex: scheduledMinuteIdx
               });
             }
           });
+
+          // If 2 seconds pass with no S/D/F notes, insert 2-3 staggered Cheer Beats (SPACE)
+          if (lastAnyNoteSpawnAt === 0) lastAnyNoteSpawnAt = now;
+          if (now - lastAnyNoteSpawnAt >= 2.0 && now - lastIdleCheerFillAt >= 2.8) {
+            const fillCount = 2 + Math.floor(Math.random() * 2); // 2 or 3
+            for (let k = 0; k < fillCount; k++) {
+              const delayOffset = k * 0.36;
+              specialBeats.push({
+                lane: Math.floor(Math.random() * STRING_COUNT),
+                spawnTime: now + delayOffset,
+                targetTime: now + travel + delayOffset,
+                hit: false,
+                missed: false,
+                minuteIndex: scheduledMinuteIdx
+              });
+            }
+            lastIdleCheerFillAt = now + fillCount * 0.36 + 1.2;
+            lastAnyNoteSpawnAt = now + fillCount * 0.36;
+          }
 
           updateTrackTimeUI();
 
@@ -1927,6 +2015,7 @@
               specialBeats.splice(i, 1);
               continue;
             }
+            if (now < sb.spawnTime) continue;
             const totalDur = Math.max(0.1, sb.targetTime - sb.spawnTime);
             const progress = (now - sb.spawnTime) / totalDur;
             const y = canvasH - progress * (canvasH - hitY);
@@ -1952,6 +2041,34 @@
             const sbX = (typeof sb.lane === "number" ? sb.lane : 1) * laneW + laneW / 2;
             drawGuitarSpecialNote(sbX, y, perfNow * 0.012);
           }
+        }
+
+        // Top-to-Bottom String Lightning Bolts
+        for (let i = lightningBolts.length - 1; i >= 0; i--) {
+          const lb = lightningBolts[i];
+          ctx.save();
+          ctx.globalAlpha = lb.alpha;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          // Outer colored glow
+          ctx.shadowColor = lb.color;
+          ctx.shadowBlur = 20;
+          ctx.strokeStyle = lb.color;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          lb.segs.forEach((pt, idx) => {
+            if (idx === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          });
+          ctx.stroke();
+          // Inner bright white core
+          ctx.shadowBlur = 8;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+          lb.alpha -= 0.085;
+          if (lb.alpha <= 0) lightningBolts.splice(i, 1);
         }
 
         // Hit Rings
@@ -2405,6 +2522,19 @@
         }
       });
 
+      btnToggleCheer.addEventListener('click', () => {
+        cheerEnabled = !cheerEnabled;
+        btnToggleCheer.textContent = cheerEnabled ? '歡呼音效：開' : '歡呼音效：關';
+      });
+
+      cheerVolumeSlider.addEventListener('input', () => {
+        const vol = parseFloat(cheerVolumeSlider.value);
+        cheerVolumeVal.textContent = Math.round(vol * 100) + '%';
+        if (cheerGain && audioCtx) {
+          cheerGain.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.02);
+        }
+      });
+
       // --- Fret & Strum & Spacebar Input ---
       function handleFretDown(lane) {
         if (lane < 0 || lane >= STRING_COUNT || fretHeld[lane]) return;
@@ -2585,6 +2715,7 @@
         appVersionBadge.textContent = APP_VERSION;
         volumeVal.textContent = Math.round(parseFloat(volumeSlider.value) * 100) + '%';
         sfxVolumeVal.textContent = Math.round(parseFloat(sfxVolumeSlider.value) * 100) + '%';
+        cheerVolumeVal.textContent = Math.round(parseFloat(cheerVolumeSlider.value) * 100) + '%';
         renderFretButtons();
         resizeCanvas();
         updateHud();
