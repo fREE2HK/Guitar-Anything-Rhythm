@@ -85,10 +85,10 @@
       <div class="flex flex-wrap items-center gap-2 sm:gap-4">
         <div class="flex items-center gap-1 bg-slate-900/80 border border-slate-800 rounded-xl px-2 py-1">
           <span class="text-[10px] text-slate-400 hidden sm:inline mr-0.5">分享：</span>
-          <a id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffree2hk.github.io%2F" target="_blank" rel="noopener noreferrer" title="分享到 Facebook" class="px-1.5 py-0.5 rounded-md bg-blue-600/20 hover:bg-blue-600/40 text-[10px] font-bold text-blue-300 border border-blue-500/30 transition">FB</a>
-          <a id="shareThreads" href="https://www.threads.net/intent/post?text=Guitar%20Anything%20Rhythm%20%E2%80%94%20%E8%90%AC%E7%89%A9%E7%9A%86%E5%8F%AF%E6%93%B7%E5%8F%96%E7%AF%80%E5%A5%8F%20https%3A%2F%2Ffree2hk.github.io%2F" target="_blank" rel="noopener noreferrer" title="分享到 Threads" class="px-1.5 py-0.5 rounded-md bg-slate-700/60 hover:bg-slate-600 text-[10px] font-bold text-slate-100 border border-slate-600 transition">Threads</a>
+          <a id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffree2hk.github.io%2FGuitar-Anything-Rhythm%2F" target="_blank" rel="noopener noreferrer" title="分享到 Facebook" class="px-1.5 py-0.5 rounded-md bg-blue-600/20 hover:bg-blue-600/40 text-[10px] font-bold text-blue-300 border border-blue-500/30 transition">FB</a>
+          <a id="shareThreads" href="https://www.threads.net/intent/post?text=Guitar%20Anything%20Rhythm%20%E2%80%94%20%E8%90%AC%E7%89%A9%E7%9A%86%E5%8F%AF%E6%93%B7%E5%8F%96%E7%AF%80%E5%A5%8F%20https%3A%2F%2Ffree2hk.github.io%2FGuitar-Anything-Rhythm%2F" target="_blank" rel="noopener noreferrer" title="分享到 Threads" class="px-1.5 py-0.5 rounded-md bg-slate-700/60 hover:bg-slate-600 text-[10px] font-bold text-slate-100 border border-slate-600 transition">Threads</a>
           <button id="btnShareIg" type="button" title="複製連結並開啟 Instagram 分享" class="px-1.5 py-0.5 rounded-md bg-pink-600/20 hover:bg-pink-600/40 text-[10px] font-bold text-pink-300 border border-pink-500/30 transition">IG</button>
-          <a id="shareX" href="https://twitter.com/intent/tweet?text=Guitar%20Anything%20Rhythm%20%E2%80%94%20%E8%90%AC%E7%89%A9%E7%9A%86%E5%8F%AF%E6%93%B7%E5%8F%96%E7%AF%80%E5%A5%8F&url=https%3A%2F%2Ffree2hk.github.io%2F" target="_blank" rel="noopener noreferrer" title="分享到 X (Twitter)" class="px-1.5 py-0.5 rounded-md bg-sky-500/20 hover:bg-sky-500/40 text-[10px] font-bold text-sky-300 border border-sky-500/30 transition">X</a>
+          <a id="shareX" href="https://twitter.com/intent/tweet?text=Guitar%20Anything%20Rhythm%20%E2%80%94%20%E8%90%AC%E7%89%A9%E7%9A%86%E5%8F%AF%E6%93%B7%E5%8F%96%E7%AF%80%E5%A5%8F&url=https%3A%2F%2Ffree2hk.github.io%2FGuitar-Anything-Rhythm%2F" target="_blank" rel="noopener noreferrer" title="分享到 X (Twitter)" class="px-1.5 py-0.5 rounded-md bg-sky-500/20 hover:bg-sky-500/40 text-[10px] font-bold text-sky-300 border border-sky-500/30 transition">X</a>
           <button id="btnCopyLink" type="button" title="複製遊戲網址" class="px-2 py-0.5 rounded-md bg-cyan-500/20 hover:bg-cyan-500/35 text-[10px] font-bold text-cyan-300 border border-cyan-500/40 transition">複製連結</button>
         </div>
 
@@ -438,7 +438,7 @@
           <span class="mx-1.5 text-slate-600">|</span>
           <span class="font-mono-num text-amber-300">Guitar Anything Rhythm v 0.1</span>
           <span class="mx-1.5 text-slate-600">|</span>
-          <span class="font-mono-num text-slate-300">2026/12/06 TIME: 21:38</span>
+          <span class="font-mono-num text-slate-300">2026/12/06 TIME: 22:01</span>
         </div>
         <div class="text-slate-500">
           此遊戲呈現效果及HTML程式碼均由AI製作，純粹自娛並不能作為商業用途。
@@ -2529,7 +2529,7 @@
       });
 
       // --- Share & Copy Link ---
-      const SHARE_URL = 'https://free2hk.github.io/';
+      const SHARE_URL = 'https://free2hk.github.io/Guitar-Anything-Rhythm/';
       const btnCopyLink = document.getElementById('btnCopyLink');
       const btnShareIg = document.getElementById('btnShareIg');
 
@@ -2571,7 +2571,7 @@
       if (btnShareIg) {
         btnShareIg.addEventListener('click', async () => {
           await copyTextWithFallback(SHARE_URL);
-          showAlert('已複製遊戲連結！請開啟 Instagram 限時動態或貼文貼上分享：https://free2hk.github.io/', 'info');
+          showAlert('已複製遊戲連結！請開啟 Instagram 限時動態或貼文貼上分享：https://free2hk.github.io/Guitar-Anything-Rhythm/', 'info');
           window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
         });
       }
