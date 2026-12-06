@@ -4,7 +4,7 @@
 
 [English](https://www.google.com/search?q=%23features) | [繁體中文](https://www.google.com/search?q=%23%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%E8%AA%AA%E6%98%8E)
 
-* **Play Online (Guitar Anything Rhythm)**: [https://free2hk.github.io/Guitar-Anything-Rhythm/](https://www.google.com/search?q=https://free2hk.github.io/Guitar-Anything-Rhythm/)
+* **Play Online (Guitar Anything Rhythm)**: [https://free2hk.github.io/Guitar-Anything-Rhythm/](https://free2hk.github.io/Guitar-Anything-Rhythm/)
 * **GitHub Repository**: <https://github.com/fREE2HK/Guitar-Anything-Rhythm>
 * **Related Project (Pulse Anything Rhythm)**: <https://free2hk.github.io/>
 
@@ -94,7 +94,7 @@ Each instrument outputs a unified, high-contrast signature Web Audio sound when 
 
 > **萬物皆可擷取節奏** —— 延續自 *Pulse Anything Rhythm*，一款靈感取自 Konami *GuitarFreaks*、由瀏覽器音訊即時驅動的純前端三弦結他節奏遊戲。
 
-* **線上遊玩（Guitar Anything Rhythm）**：[https://free2hk.github.io/Guitar-Anything-Rhythm/](https://www.google.com/search?q=https://free2hk.github.io/Guitar-Anything-Rhythm/)
+* **線上遊玩（Guitar Anything Rhythm）**：[https://free2hk.github.io/Guitar-Anything-Rhythm/](https://free2hk.github.io/Guitar-Anything-Rhythm/)
 * **GitHub 儲存庫**：<https://github.com/fREE2HK/Guitar-Anything-Rhythm>
 * **原版關聯專案（Pulse Anything Rhythm）**：<https://free2hk.github.io/>
 
